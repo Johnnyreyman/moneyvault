@@ -1,0 +1,53 @@
+{
+  "name": "moneyvault",
+  "productName": "MoneyVault",
+  "version": "1.0.0",
+  "description": "Offline-encrypted personal finance app window",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^44.7.0"
+  },
+  "build": {
+    "appId": "co.synolvia.moneyvault",
+    "productName": "MoneyVault",
+    "artifactName": "MoneyVault-${version}.${ext}",
+    "npmRebuild": false,
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "../index.html", "to": "index.html" },
+      { "from": "../manifest.webmanifest", "to": "manifest.webmanifest" },
+      { "from": "../sw.js", "to": "sw.js" },
+      { "from": "../css", "to": "css" },
+      { "from": "../js", "to": "js" },
+      { "from": "../vendor", "to": "vendor" },
+      { "from": "../icons", "to": "icons" }
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Office",
+      "executableName": "moneyvault",
+      "icon": "build/icon.png",
+      "desktop": {
+        "entry": {
+          "Name": "MoneyVault",
+          "Comment": "Offline-encrypted personal finance (local vault)",
+          "Categories": "Office;Finance;Utility;",
+          "StartupWMClass": "moneyvault"
+        }
+      }
+    }
+  }
+}

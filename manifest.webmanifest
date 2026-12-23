@@ -1,0 +1,16 @@
+{
+  "name": "MoneyVault — Encrypted Personal Finance",
+  "short_name": "MoneyVault",
+  "description": "Private, encrypted personal finance manager with ledger, reconciliation, CSV import, per-paycheck budgeting and receipt scanning. All data stays in one encrypted file you control.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0f766e",
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

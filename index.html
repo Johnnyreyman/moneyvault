@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="description" content="MoneyVault - private, encrypted personal finance manager with ledger, budgeting and receipt scanning." />
+  <title>MoneyVault</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <!-- ============ LOCK / VAULT OPEN SCREEN ============ -->
+  <div id="lockscreen" class="lockscreen">
+    <div class="lock-card">
+      <div class="brand brand-lg">
+        <span class="brand-mark">MV</span>
+        <div>
+          <h1>MoneyVault</h1>
+          <p class="muted">Private, encrypted personal finance</p>
+        </div>
+      </div>
+
+      <div id="lock-start" class="lock-pane">
+        <div id="recent-vaults" class="hidden"></div>
+        <button class="btn btn-primary btn-block" id="btn-new-vault">Create a new vault</button>
+        <button class="btn btn-ghost btn-block" id="btn-open-vault">Open existing vault</button>
+        <label class="btn btn-ghost btn-block hidden" id="btn-open-file-wrap">
+          <input type="file" id="file-open-lock" accept="*/*" hidden />
+          Choose vault file…
+        </label>
+        <p class="fine muted">Your vault is a single encrypted file (AES-256-GCM). Save it to Dropbox, Google Drive, Nextcloud or any folder to sync between devices.</p>
+      </div>
+
+      <form id="lock-password" class="lock-pane hidden" autocomplete="on">
+        <input type="text" id="input-lock-user" name="username" autocomplete="username" value="MoneyVault" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" />
+        <p class="muted" id="lock-vault-name">&nbsp;</p>
+        <label class="field">
+          <span>Master password</span>
+          <input type="password" id="input-lock-pass" name="password" autocomplete="current-password" required />
+        </label>
+        <label class="field" id="lock-confirm-field">
+          <span>Confirm password</span>
+          <input type="password" id="input-lock-pass2" name="password-confirm" autocomplete="new-password" />
+        </label>
+        <p class="fine danger hidden" id="lock-error"></p>
+        <p class="fine muted" id="lock-hint"></p>
+        <div class="row gap">
+          <button type="button" class="btn btn-ghost" id="btn-lock-back">Back</button>
+          <button type="submit" class="btn btn-primary btn-block" id="btn-lock-submit">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MAIN APP ============ -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark">MV</span>
+        <strong>MoneyVault</strong>
+      </div>
+      <nav class="nav">
+        <button class="nav-item" data-view="dashboard"><span class="ni">▦</span> Dashboard</button>
+        <button class="nav-item" data-view="accounts"><span class="ni">▤</span> Accounts</button>
+        <button class="nav-item" data-view="transactions"><span class="ni">≣</span> Transactions</button>
+        <button class="nav-item" data-view="budget"><span class="ni">◔</span> Budget</button>
+        <button class="nav-item" data-view="debts"><span class="ni">💳</span> Debts</button>
+        <button class="nav-item" data-view="goals"><span class="ni">🏦</span> Goals</button>
+        <button class="nav-item" data-view="receipts"><span class="ni">▧</span> Receipts</button>
+        <button class="nav-item" data-view="categories"><span class="ni">☰</span> Categories</button>
+        <button class="nav-item" data-view="settings"><span class="ni">⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="vault-status" id="vault-status">Locked</div>
+        <button class="btn btn-ghost btn-sm btn-block" id="btn-lock-now">Lock vault</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="btn-menu" aria-label="Menu">☰</button>
+        <h2 id="view-title">Dashboard</h2>
+        <div class="topbar-actions">
+          <span class="save-indicator" id="save-indicator" title="Autosave state">Saved</span>
+          <button class="btn btn-sm btn-ghost" id="btn-quick-add">+ Transaction</button>
+        </div>
+      </header>
+      <div class="view" id="view"></div>
+    </main>
+  </div>
+
+  <!-- ============ WIZARD OVERLAY ============ -->
+  <div id="wizard" class="overlay hidden"></div>
+
+  <!-- ============ MODAL / DIALOG HOST ============ -->
+  <div id="modal-root"></div>
+
+  <!-- ============ TOASTS ============ -->
+  <div id="toasts" class="toasts"></div>
+
+  <!-- ============ BUSY SPINNER ============ -->
+  <div id="busy" class="busy hidden"><div class="spinner"></div><span id="busy-text">Working…</span></div>
+
+  <!-- ============ PRINT OUTPUT ============ -->
+  <div id="print-root"></div>
+
+  <script src="js/util.js"></script>
+  <script src="js/crypto.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/bills.js"></script>
+  <script src="js/splits.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/receipts.js"></script>
+  <script src="js/wizard.js"></script>
+  <script src="js/ledger.js"></script>
+  <script src="js/budget.js"></script>
+  <script src="js/debts.js"></script>
+  <script src="js/goals.js"></script>
+  <script src="js/importexport.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

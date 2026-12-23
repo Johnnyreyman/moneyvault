@@ -1,0 +1,13 @@
+node_modules/
+dist/
+builds/
+*.log
+.DS_Store
+*.apk
+*.AppImage
+*.zip
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/node_modules/
+mobile/www/
+app/build/

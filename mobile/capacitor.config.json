@@ -1,0 +1,9 @@
+{
+  "appId": "com.moneyvault.app",
+  "appName": "MoneyVault",
+  "webDir": "www",
+  "server": {
+    "hostname": "moneyvault.local",
+    "androidScheme": "https"
+  }
+}

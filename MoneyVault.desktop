@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=MoneyVault
+GenericName=Personal Finance
+Comment=Offline-encrypted personal finance (local vault)
+Exec=/home/johnathanr/projects/moneyvault/moneyvault-app
+Icon=/home/johnathanr/projects/moneyvault/icons/icon.png
+Terminal=false
+Categories=Office;Finance;Utility;
+StartupWMClass=moneyvault
+StartupNotify=true
+SingleMainWindow=true
